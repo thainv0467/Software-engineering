@@ -1,0 +1,17 @@
+# 1. Chọn hệ điều hành có sẵn Python
+FROM python:3.13-slim
+
+# 2. Tạo thư mục làm việc trong máy ảo
+WORKDIR /app
+
+# 3. Copy danh sách thư viện vào trước để cài đặt
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# 4. Copy toàn bộ code từ máy thật vào máy ảo
+COPY . .
+
+# 5. Lệnh thực thi khi khởi động (chạy file test)
+CMD ["py/python", "-m", "backend.test"]
+
+RUN pip install mysql-connector-python
